@@ -1,6 +1,6 @@
-// Package menu предоставляет интерактивное меню для навигации по командам приложения.
-// Использует библиотеку promptui для создания красивого интерактивного интерфейса
-// с поддержкой поиска и навигации стрелками.
+/* Package menu предоставляет интерактивное меню для навигации по командам приложения.
+ Использует библиотеку promptui для создания красивого интерактивного интерфейса
+ с поддержкой поиска и навигации стрелками. */
 package menu
 
 import (
@@ -14,16 +14,16 @@ import (
 	"github.com/manifoldco/promptui"
 )
 
-// MenuItem представляет пункт меню с меткой, описанием и действием при выборе.
+
 type MenuItem struct {
 	Label       string
 	Description string
 	Action      func()
 }
 
-// ShowInteractiveMenu отображает главное интерактивное меню приложения.
-// Позволяет пользователю выбирать команды из списка с помощью стрелок и поиска.
-// После выполнения команды возвращает пользователя в меню.
+/* ShowInteractiveMenu отображает главное интерактивное меню приложения.
+ Позволяет пользователю выбирать команды из списка с помощью стрелок и поиска.
+ После выполнения команды возвращает пользователя в меню. */
 func ShowInteractiveMenu() {
 	items := []MenuItem{
 		{
@@ -92,6 +92,11 @@ func ShowInteractiveMenu() {
 			Action:      func() { runDiskAnalysisInteractive() },
 		},
 		{
+			Label:       "Запросы",
+			Description: "Сделать N HTTP-запросов к сайту (в горутине)",
+			Action:      func() { runRequestsInteractive() },
+		},
+		{
 			Label:       "Выход",
 			Description: "Завершить работу программы",
 			Action:      func() { os.Exit(0) },
@@ -116,9 +121,9 @@ func ShowInteractiveMenu() {
 	}
 }
 
-// showMenu отображает интерактивное меню с указанным заголовком и списком пунктов.
-// Возвращает индекс выбранного пункта или -1 при отмене (Ctrl+C).
-// Поддерживает поиск по названию и описанию пунктов меню.
+/* showMenu отображает интерактивное меню с указанным заголовком и списком пунктов.
+ Возвращает индекс выбранного пункта или -1 при отмене (Ctrl+C).
+ Поддерживает поиск по названию и описанию пунктов меню. */
 func showMenu(title string, items []MenuItem) int {
 	templates := &promptui.SelectTemplates{
 		Label:    "{{ . }}?",
@@ -159,8 +164,8 @@ func showMenu(title string, items []MenuItem) int {
 }
 
 
-// runCommand выполняет указанную команду CLI приложения как подпроцесс.
-// Использует текущий исполняемый файл для запуска команды с переданными аргументами.
+/* runCommand выполняет указанную команду CLI приложения как подпроцесс.
+Использует текущий исполняемый файл для запуска команды с переданными аргументами. */
 func runCommand(cmd string, args ...string) {
 	executable, err := os.Executable()
 	if err != nil {
@@ -183,8 +188,8 @@ func runCommand(cmd string, args ...string) {
 	}
 }
 
-// runPingInteractive запрашивает у пользователя адрес хоста и выполняет команду ping.
-// Использует интерактивный ввод с валидацией для получения адреса хоста.
+/* runPingInteractive запрашивает у пользователя адрес хоста и выполняет команду ping.
+ Использует интерактивный ввод с валидацией для получения адреса хоста. */
 func runPingInteractive() {
 	prompt := promptui.Prompt{
 		Label: "Введите адрес хоста для ping",
@@ -208,8 +213,8 @@ func runPingInteractive() {
 	runCommand("network", "ping", host)
 }
 
-// runPortCheckInteractive запрашивает у пользователя адрес хоста и номера портов для проверки.
-// Поддерживает ввод нескольких портов через пробел или запятую и выполняет параллельную проверку.
+/* runPortCheckInteractive запрашивает у пользователя адрес хоста и номера портов для проверки.
+ Поддерживает ввод нескольких портов через пробел или запятую и выполняет параллельную проверку. */
 func runPortCheckInteractive() {
 	prompt := promptui.Prompt{
 		Label: "Введите адрес хоста",
@@ -256,8 +261,8 @@ func runPortCheckInteractive() {
 	runCommand(args[0], args[1:]...)
 }
 
-// splitPorts разбивает строку с номерами портов на отдельные значения.
-// Поддерживает разделители: пробел и запятая. Возвращает слайс строк с номерами портов.
+/* splitPorts разбивает строку с номерами портов на отдельные значения.
+ Поддерживает разделители: пробел и запятая. Возвращает слайс строк с номерами портов. */
 func splitPorts(ports string) []string {
 	var result []string
 	var current string
@@ -280,14 +285,14 @@ func splitPorts(ports string) []string {
 	return result
 }
 
-// contains проверяет, содержит ли строка подстроку (регистронезависимый поиск).
+/* contains проверяет, содержит ли строка подстроку (регистронезависимый поиск). */
 func contains(s, substr string) bool {
 	return len(s) >= len(substr) && (s == substr || len(substr) == 0 || 
 		indexOfSubstring(s, substr) >= 0)
 }
 
-// indexOfSubstring находит индекс первого вхождения подстроки в строке.
-// Возвращает -1, если подстрока не найдена.
+/* indexOfSubstring находит индекс первого вхождения подстроки в строке.
+ Возвращает -1, если подстрока не найдена. */
 func indexOfSubstring(s, substr string) int {
 	for i := 0; i <= len(s)-len(substr); i++ {
 		if s[i:i+len(substr)] == substr {
@@ -297,9 +302,9 @@ func indexOfSubstring(s, substr string) int {
 	return -1
 }
 
-// clearScreen очищает экран терминала.
-// Использует команду clear для Unix-систем и cls для Windows.
-// runPortScanInteractive запрашивает у пользователя параметры для сканирования портов.
+/* clearScreen очищает экран терминала.
+ Использует команду clear для Unix-систем и cls для Windows.
+ runPortScanInteractive запрашивает у пользователя параметры для сканирования портов. */
 func runPortScanInteractive() {
 	hostPrompt := promptui.Prompt{
 		Label: "Введите адрес хоста",
@@ -361,7 +366,7 @@ func runPortScanInteractive() {
 	runCommand("scan", "ports", host, startPort, endPort)
 }
 
-// runSubnetScanInteractive запрашивает у пользователя подсеть для сканирования.
+/* runSubnetScanInteractive запрашивает у пользователя подсеть для сканирования. */
 func runSubnetScanInteractive() {
 	prompt := promptui.Prompt{
 		Label: "Введите подсеть (например: 192.168.1.0/24)",
@@ -385,7 +390,7 @@ func runSubnetScanInteractive() {
 	runCommand("scan", "subnet", subnet)
 }
 
-// runDNSLookupInteractive запрашивает у пользователя доменное имя для DNS lookup.
+/* runDNSLookupInteractive запрашивает у пользователя доменное имя для DNS lookup. */
 func runDNSLookupInteractive() {
 	prompt := promptui.Prompt{
 		Label: "Введите доменное имя",
@@ -409,7 +414,7 @@ func runDNSLookupInteractive() {
 	runCommand("network", "dns", "lookup", hostname)
 }
 
-// runDiskAnalysisInteractive запрашивает у пользователя путь для анализа диска.
+/* runDiskAnalysisInteractive запрашивает у пользователя путь для анализа диска. */
 func runDiskAnalysisInteractive() {
 	prompt := promptui.Prompt{
 		Label:    "Введите путь для анализа (Enter для текущей директории)",
@@ -427,6 +432,51 @@ func runDiskAnalysisInteractive() {
 	}
 
 	runCommand("system", "disk-usage", path)
+}
+
+// runRequestsInteractive запрашивает у пользователя URL сайта и количество запросов,
+// затем запускает команду requests.
+func runRequestsInteractive() {
+	urlPrompt := promptui.Prompt{
+		Label: "Введите URL (например: https://example.com)",
+		Validate: func(input string) error {
+			if len(input) == 0 {
+				return fmt.Errorf("URL не может быть пустым")
+			}
+			return nil
+		},
+	}
+
+	url, err := urlPrompt.Run()
+	if err != nil {
+		if err == promptui.ErrInterrupt {
+			return
+		}
+		color.Red("Ошибка: %v", err)
+		return
+	}
+
+	countPrompt := promptui.Prompt{
+		Label: "Введите количество запросов (например: 10)",
+		Validate: func(input string) error {
+			n, err := strconv.Atoi(input)
+			if err != nil || n <= 0 {
+				return fmt.Errorf("количество должно быть положительным числом")
+			}
+			return nil
+		},
+	}
+
+	count, err := countPrompt.Run()
+	if err != nil {
+		if err == promptui.ErrInterrupt {
+			return
+		}
+		color.Red("Ошибка: %v", err)
+		return
+	}
+
+	runCommand("requests", url, count)
 }
 
 func clearScreen() {

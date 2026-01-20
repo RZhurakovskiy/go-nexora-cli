@@ -1,6 +1,6 @@
-// Package cmd содержит команды для сканирования сети и портов.
-// Предоставляет функционал для сканирования диапазонов портов, подсетей
-// и поиска активных хостов в сети.
+/* Package cmd содержит команды для сканирования сети и портов.
+ Предоставляет функционал для сканирования диапазонов портов, подсетей
+ и поиска активных хостов в сети. */
 package cmd
 
 import (
@@ -68,9 +68,9 @@ func init() {
 	rootCmd.AddCommand(scanCmd)
 }
 
-// scanPortRange сканирует диапазон портов на указанном хосте.
-// Использует горутины для параллельного сканирования портов.
-// Выводит список открытых портов с возможными сервисами.
+/* scanPortRange сканирует диапазон портов на указанном хосте.
+ Использует горутины для параллельного сканирования портов.
+ Выводит список открытых портов с возможными сервисами. */
 func scanPortRange(host string, startPort, endPort int, timeout time.Duration, threads int) {
 	color.Cyan("\n╔════════════════════════════════════════════════════════════╗")
 	color.Cyan("║              СКАНИРОВАНИЕ ПОРТОВ                           ║")
@@ -174,8 +174,9 @@ type portScanResult struct {
 	service string
 }
 
-// scanSubnet сканирует подсеть на наличие активных хостов.
-// Использует ping для проверки доступности хостов в указанной подсети.
+/* scanSubnet сканирует подсеть на наличие активных хостов.
+Использует ping для проверки доступности хостов в указанной подсети. */
+
 func scanSubnet(subnet string, timeout time.Duration, threads int) {
 	color.Cyan("\n╔════════════════════════════════════════════════════════════╗")
 	color.Cyan("║              СКАНИРОВАНИЕ ПОДСЕТИ                          ║")
@@ -259,7 +260,7 @@ type hostScanResult struct {
 	alive bool
 }
 
-// generateHosts генерирует список IP адресов для сканирования из подсети.
+
 func generateHosts(ip stdnet.IP, ipNet *stdnet.IPNet) []string {
 	var hosts []string
 	
@@ -270,7 +271,6 @@ func generateHosts(ip stdnet.IP, ipNet *stdnet.IPNet) []string {
 	return hosts[1 : len(hosts)-1]
 }
 
-// inc увеличивает IP адрес на единицу.
 func inc(ip stdnet.IP) {
 	for j := len(ip) - 1; j >= 0; j-- {
 		ip[j]++
@@ -280,7 +280,7 @@ func inc(ip stdnet.IP) {
 	}
 }
 
-// checkHostAlive проверяет доступность хоста с помощью TCP подключения к портам 80 или 22.
+
 func checkHostAlive(host string, timeout time.Duration) bool {
 	conn, err := stdnet.DialTimeout("tcp", stdnet.JoinHostPort(host, "80"), timeout)
 	if err != nil {

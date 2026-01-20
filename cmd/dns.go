@@ -1,6 +1,6 @@
-// Package cmd содержит команды для работы с DNS.
-// Предоставляет функционал для DNS lookup, reverse DNS lookup
-// и получения информации о доменных именах.
+/* Package cmd содержит команды для работы с DNS.
+ Предоставляет функционал для DNS lookup, reverse DNS lookup
+ и получения информации о доменных именах. */
 package cmd
 
 import (
@@ -44,8 +44,8 @@ func init() {
 	networkCmd.AddCommand(dnsCmd)
 }
 
-// dnsLookup выполняет DNS lookup для указанного доменного имени.
-// Выводит все IP адреса (IPv4 и IPv6), связанные с доменом.
+/* dnsLookup выполняет DNS lookup для указанного доменного имени.
+ Выводит все IP адреса (IPv4 и IPv6), связанные с доменом. */
 func dnsLookup(hostname string) {
 	color.Cyan("\n╔════════════════════════════════════════════════════════════╗")
 	color.Cyan("║                    DNS LOOKUP                            ║")
@@ -102,8 +102,8 @@ func dnsLookup(hostname string) {
 	}
 }
 
-// reverseDNS выполняет reverse DNS lookup для указанного IP адреса.
-// Выводит доменное имя, связанное с IP адресом.
+/* reverseDNS выполняет reverse DNS lookup для указанного IP адреса.
+Выводит доменное имя, связанное с IP адресом. */
 func reverseDNS(ip string) {
 	color.Cyan("\n╔════════════════════════════════════════════════════════════╗")
 	color.Cyan("║                  REVERSE DNS LOOKUP                      ║")
