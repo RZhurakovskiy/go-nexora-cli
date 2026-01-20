@@ -1,0 +1,45 @@
+name: Build Go Binaries
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+            ext: ""
+          - goos: windows
+            goarch: amd64
+            ext: ".exe"
+          - goos: darwin  # macOS
+            goarch: amd64
+            ext: ""
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Build binary for ${{ matrix.goos }}
+        run: |
+          CGO_ENABLED=0 \
+          GOOS=${{ matrix.goos }} \
+          GOARCH=${{ matrix.goarch }} \
+          go build -ldflags="-s -w" -o "mytool-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}"
+
+      - name: Upload artifact (${{ matrix.goos }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: mytool-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: "mytool-${{ matrix.goos }}-${{ matrix.goarch }}${{ matrix.ext }}"
